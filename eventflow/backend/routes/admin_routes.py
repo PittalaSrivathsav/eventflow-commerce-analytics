@@ -11,15 +11,20 @@ admin_bp = Blueprint("admin", __name__, url_prefix="/api/admin")
 
 
 def ensure_admin_account():
-    """Ensure the platform Admin account exists."""
+    """Ensure the platform Admin account exists with configured credentials."""
     users = aws_service.db_scan_all(Config.AWS_DYNAMODB_USERS_TABLE)
-    admin_email = "admin@eventflow.io"
-    existing = next((u for u in users if u.get("email", "").lower() == admin_email), None)
+    admin_email = "admin123"
+    existing = next(
+        (u for u in users if u.get("user_id") == "admin-eventflow-001" or u.get("email", "").lower() in ("admin123", "admin@eventflow.io")),
+        None,
+    )
     if existing:
-        if existing.get("role") != "Admin" or not existing.get("is_admin"):
-            existing["role"] = "Admin"
-            existing["is_admin"] = True
-            aws_service.db_put_item(Config.AWS_DYNAMODB_USERS_TABLE, "user_id", existing)
+        existing["email"] = admin_email
+        existing["password_hash"] = generate_password_hash("admin123")
+        existing["role"] = "Admin"
+        existing["is_admin"] = True
+        existing["updated_at"] = datetime.now(timezone.utc).isoformat()
+        aws_service.db_put_item(Config.AWS_DYNAMODB_USERS_TABLE, "user_id", existing)
         return
 
     now = datetime.now(timezone.utc).isoformat()
@@ -27,7 +32,7 @@ def ensure_admin_account():
         "user_id": "admin-eventflow-001",
         "full_name": "System Administrator",
         "email": admin_email,
-        "password_hash": generate_password_hash("Admin@EventFlow2026"),
+        "password_hash": generate_password_hash("admin123"),
         "auth_provider": "email",
         "role": "Admin",
         "is_admin": True,

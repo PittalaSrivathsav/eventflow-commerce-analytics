@@ -24,8 +24,8 @@ export function Login() {
     e.preventDefault();
     setError('');
 
-    if (!email.trim() || !email.includes('@')) {
-      setError('Please enter a valid email address.');
+    if (!email.trim()) {
+      setError('Please enter your email or username.');
       return;
     }
     if (!password) {
@@ -37,7 +37,7 @@ export function Login() {
     try {
       await login(email.trim(), password, remember);
       addToast('Welcome back to EventFlow.', 'success');
-      navigate(email.trim().toLowerCase() === 'admin@eventflow.io' ? '/admin' : '/dashboard');
+      navigate(email.trim().toLowerCase() === 'admin123' ? '/admin' : '/dashboard');
     } catch (err: any) {
       setError(err.message || 'Login failed. Please check your credentials.');
     } finally {
@@ -72,16 +72,16 @@ export function Login() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-[#0F172A]">Email address</label>
+                <label className="text-sm font-medium text-[#0F172A]">Email or Username</label>
                 <div className="relative">
                   <Mail className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
-                    type="email"
+                    type="text"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
                     className="ef-input pl-10"
-                    autoComplete="email"
+                    autoComplete="username"
                   />
                 </div>
               </div>
