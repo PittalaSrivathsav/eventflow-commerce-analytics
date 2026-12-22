@@ -10,12 +10,6 @@ import {
   Eye,
   ShoppingCart,
   UploadCloud,
-  Server,
-  HardDrive,
-  Database,
-  ShieldCheck,
-  Zap,
-  FileText,
   Clock,
   ArrowUpRight,
 } from 'lucide-react';
@@ -40,7 +34,6 @@ import { Tilt3DCard } from '@/components/Tilt3DCard';
 import { ParticleWave3D } from '@/components/ParticleWave3D';
 import { useAuth } from '@/context/AuthContext';
 import { apiRequest } from '@/services/api';
-import { AWSServiceStatus } from '@/types';
 import { formatDateTime, formatINR, formatNumber, getGreeting } from '@/lib/utils';
 
 const CHART_COLORS = ['#3B82F6', '#8B5CF6', '#22C55E', '#F59E0B', '#EC4899', '#06B6D4'];
@@ -87,7 +80,6 @@ export function Dashboard() {
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
   const [charts, setCharts] = useState<DashboardCharts | null>(null);
   const [activity, setActivity] = useState<ActivityItem[]>([]);
-  const [awsStatus, setAwsStatus] = useState<AWSServiceStatus | null>(null);
   const [timeView, setTimeView] = useState<'hourly' | 'daily'>('hourly');
   const [loading, setLoading] = useState(true);
 
@@ -95,17 +87,15 @@ export function Dashboard() {
     let active = true;
     async function load() {
       try {
-        const [sumRes, chartRes, actRes, awsRes] = await Promise.all([
+        const [sumRes, chartRes, actRes] = await Promise.all([
           apiRequest<DashboardSummary>('/dashboard/summary'),
           apiRequest<DashboardCharts>('/dashboard/charts'),
           apiRequest<{ activity: ActivityItem[] }>('/dashboard/activity'),
-          apiRequest<AWSServiceStatus>('/aws/status'),
         ]);
         if (!active) return;
         setSummary(sumRes);
         setCharts(chartRes);
         setActivity(actRes.activity);
-        setAwsStatus(awsRes);
       } catch (err) {
         console.error(err);
       } finally {
@@ -513,86 +503,40 @@ export function Dashboard() {
           </div>
         </div>
 
-        {/* Row 3: Recent Processing Activity & AWS Pipeline Status */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="ef-card p-5 flex flex-col">
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <h3 className="text-base font-semibold text-[#0F172A]">Recent Processing Activity</h3>
-                <p className="text-xs text-[#64748B]">Latest e-commerce dataset uploads &amp; runs</p>
-              </div>
-              <Link to="/history" className="text-xs text-[#2563EB] hover:underline flex items-center gap-1">
-                View all <ArrowUpRight className="w-3.5 h-3.5" />
-              </Link>
+        {/* Row 3: Recent Processing Activity */}
+        <div className="ef-card p-5 flex flex-col">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-base font-semibold text-[#0F172A]">Recent Processing Activity</h3>
+              <p className="text-xs text-[#64748B]">Latest e-commerce dataset uploads &amp; runs</p>
             </div>
-            <div className="flex-1 space-y-3 overflow-y-auto max-h-72">
-              {activity.length === 0 ? (
-                <div className="h-40 flex items-center justify-center text-sm text-[#64748B]">
-                  No recent activity recorded.
-                </div>
-              ) : (
-                activity.map((item) => (
-                  <div
-                    key={item.id + item.timestamp}
-                    className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-start justify-between gap-3"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-sm font-medium text-[#0F172A] truncate">{item.title}</p>
-                      <p className="text-xs text-[#64748B] mt-0.5 truncate">{item.subtitle}</p>
-                      <p className="text-[11px] text-[#64748B] mt-1 flex items-center gap-1">
-                        <Clock className="w-3 h-3" />
-                        {formatDateTime(item.timestamp)}
-                      </p>
-                    </div>
-                    <StatusBadge status={item.status} />
-                  </div>
-                ))
-              )}
-            </div>
+            <Link to="/history" className="text-xs text-[#2563EB] hover:underline flex items-center gap-1">
+              View all <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
-
-          <div className="ef-card p-5 flex flex-col">
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <h3 className="text-base font-semibold text-[#0F172A]">AWS Pipeline Status</h3>
-                <p className="text-xs text-[#64748B]">
-                  {awsStatus?.mode_label || 'Checking connections...'}
-                </p>
+          <div className="flex-1 space-y-3 overflow-y-auto max-h-72">
+            {activity.length === 0 ? (
+              <div className="h-40 flex items-center justify-center text-sm text-[#64748B]">
+                No recent activity recorded.
               </div>
-              <Link to="/aws-services" className="text-xs text-[#2563EB] hover:underline flex items-center gap-1">
-                Details <ArrowUpRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {[
-                { label: 'Amazon S3', sub: awsStatus?.s3.bucket_name, status: awsStatus?.s3.status || 'Checking', icon: HardDrive },
-                { label: 'AWS Lambda', sub: awsStatus?.lambda?.function_name, status: awsStatus?.lambda?.status || 'Checking', icon: Zap },
-                { label: 'Amazon DynamoDB', sub: awsStatus?.dynamodb.table_name, status: awsStatus?.dynamodb.status || 'Checking', icon: Database },
-                { label: 'AWS IAM', sub: awsStatus?.iam.role_name, status: awsStatus?.iam.status || 'Checking', icon: ShieldCheck },
-                { label: 'CloudWatch Logs', sub: awsStatus?.cloudwatch?.log_group, status: awsStatus?.cloudwatch?.status || 'Checking', icon: FileText },
-                { label: 'Amazon EC2', sub: awsStatus?.ec2.instance_id, status: awsStatus?.ec2.status || 'Checking', icon: Server },
-              ].map((svc) => {
-                const Icon = svc.icon;
-                return (
-                  <div
-                    key={svc.label}
-                    className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between gap-2"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-8 h-8 rounded-lg bg-[#F1F5F9] flex items-center justify-center text-[#64748B] shrink-0">
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-xs font-medium text-[#0F172A]">{svc.label}</p>
-                        <p className="text-[11px] text-[#64748B] truncate">{svc.sub || '—'}</p>
-                      </div>
-                    </div>
-                    <StatusBadge status={svc.status} />
+            ) : (
+              activity.map((item) => (
+                <div
+                  key={item.id + item.timestamp}
+                  className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-start justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-[#0F172A] truncate">{item.title}</p>
+                    <p className="text-xs text-[#64748B] mt-0.5 truncate">{item.subtitle}</p>
+                    <p className="text-[11px] text-[#64748B] mt-1 flex items-center gap-1">
+                      <Clock className="w-3 h-3" />
+                      {formatDateTime(item.timestamp)}
+                    </p>
                   </div>
-                );
-              })}
-            </div>
+                  <StatusBadge status={item.status} />
+                </div>
+              ))
+            )}
           </div>
         </div>
       </div>

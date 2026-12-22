@@ -71,9 +71,9 @@ export function App() {
             <Route
               path="/aws-services"
               element={
-                <ProtectedRoute>
+                <AdminRoute>
                   <AWSServices />
-                </ProtectedRoute>
+                </AdminRoute>
               }
             />
             <Route

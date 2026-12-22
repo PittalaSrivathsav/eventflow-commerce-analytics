@@ -34,7 +34,6 @@ const NAV_ITEMS = [
   { label: 'Commerce Analytics', path: '/analysis', icon: BarChart3 },
   { label: 'Order & Event History', path: '/history', icon: History },
   { label: 'Sales Reports', path: '/reports', icon: FileSpreadsheet },
-  { label: 'AWS Pipeline', path: '/aws-services', icon: Cloud },
   { label: 'Settings', path: '/settings', icon: Settings },
 ];
 
