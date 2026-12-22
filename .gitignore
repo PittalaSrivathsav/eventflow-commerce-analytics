@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# Node / Frontend
+node_modules/
+dist/
+.vite/
+
+# Environment & Secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Local Development Storage
+eventflow/backend/local_storage/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.dark body {
+    background-color: #000000;
+    color: #FAFAFA;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F8FAFC;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+  }
+
+  html.dark ::-webkit-scrollbar-track {
+    background: #000000;
+  }
+  html.dark ::-webkit-scrollbar-thumb {
+    background: #27272A;
+  }
+  html.dark ::-webkit-scrollbar-thumb:hover {
+    background: #3F3F46;
+  }
+}
+
+@layer components {
+  .ef-card {
+    @apply bg-white border border-[#E2E8F0] rounded-2xl shadow-sm dark:bg-[#111113] dark:border-[#27272A];
+  }
+  .ef-input {
+    @apply w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/25 focus:border-[#3B82F6] transition-colors dark:bg-[#09090B] dark:border-[#27272A] dark:text-[#FAFAFA] dark:placeholder-[#71717A];
+  }
+  .ef-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-[#111827] hover:bg-[#1E293B] disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium text-sm px-5 py-2.5 rounded-full transition-colors shadow-sm dark:bg-[#FAFAFA] dark:text-[#09090B] dark:hover:bg-[#E4E4E7];
+  }
+  .ef-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-[#F1F5F9] hover:bg-[#E2E8F0] disabled:opacity-50 disabled:cursor-not-allowed text-[#0F172A] font-medium text-sm px-5 py-2.5 rounded-full border border-[#E2E8F0] transition-colors dark:bg-[#18181B] dark:hover:bg-[#27272A] dark:text-[#FAFAFA] dark:border-[#27272A];
+  }
+}
+
+/* Pure Black Theme Adaptation */
+html.dark .bg-\[\#FFFFFF\] {
+  background-color: #000000;
+}
+html.dark .bg-white {
+  background-color: #111113;
+}
+html.dark .bg-white\/90 {
+  background-color: rgba(9, 9, 11, 0.92);
+}
+html.dark .bg-white\/85 {
+  background-color: rgba(17, 17, 19, 0.9);
+}
+html.dark .bg-\[\#F8FAFC\] {
+  background-color: #09090B;
+}
+html.dark .bg-\[\#F1F5F9\] {
+  background-color: #18181B;
+}
+html.dark .border-\[\#E2E8F0\] {
+  border-color: #27272A;
+}
+html.dark .border-\[\#CBD5E1\] {
+  border-color: #3F3F46;
+}
+html.dark .divide-\[\#E2E8F0\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #27272A;
+}
+html.dark .text-\[\#0F172A\] {
+  color: #FAFAFA;
+}
+html.dark .text-\[\#475569\],
+html.dark .text-\[\#64748B\] {
+  color: #A1A1AA;
+}
+html.dark .text-\[\#2563EB\] {
+  color: #60A5FA;
+}
+html.dark .hover\:bg-\[\#F8FAFC\]:hover,
+html.dark .hover\:bg-\[\#F1F5F9\]:hover,
+html.dark .hover\:bg-white:hover,
+html.dark .hover\:bg-white\/80:hover {
+  background-color: #18181B;
+}
+html.dark .hover\:text-\[\#0F172A\]:hover {
+  color: #FAFAFA;
+}
+
+/* Recharts Tooltips - Crisp & Readable in Light and Black Modes */
+.recharts-tooltip-cursor {
+  fill: transparent !important;
+  stroke: transparent !important;
+}
+.recharts-default-tooltip {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 12px !important;
+  color: #0F172A !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1) !important;
+}
+.recharts-tooltip-label,
+.recharts-tooltip-item {
+  color: #0F172A !important;
+}
+html.dark .recharts-default-tooltip {
+  background-color: #111113 !important;
+  border: 1px solid #27272A !important;
+  color: #FAFAFA !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.65) !important;
+}
+html.dark .recharts-tooltip-label,
+html.dark .recharts-tooltip-item {
+  color: #FAFAFA !important;
+}

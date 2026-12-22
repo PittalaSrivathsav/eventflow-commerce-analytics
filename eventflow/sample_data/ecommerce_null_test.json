@@ -1,0 +1,67 @@
+[
+  {
+    "event_id": "TEST-001",
+    "timestamp": "2026-12-20T10:15:00",
+    "event_type": "product_view",
+    "category": "Electronics",
+    "status": "Success",
+    "value": 0,
+    "currency": "INR",
+    "product_id": "PROD-101",
+    "product_name": null,
+    "session_id": "SESS-T1"
+  },
+  {
+    "event_id": "TEST-002",
+    "timestamp": "2026-12-20T10:20:00",
+    "event_type": "purchase",
+    "category": "Fashion",
+    "status": "Success",
+    "value": 2499.0,
+    "currency": "INR",
+    "product_id": "PROD-201",
+    "product_name": "Cotton Hoodie",
+    "order_id": "ORD-T1",
+    "session_id": "SESS-T1",
+    "quantity": 1
+  },
+  {
+    "event_id": "TEST-003",
+    "timestamp": "2026-12-20T10:25:00",
+    "event_type": "payment",
+    "category": "Fashion",
+    "status": "Failed",
+    "value": 1500.0,
+    "currency": "INR",
+    "order_id": "ORD-T2"
+  },
+  {
+    "event_id": "TEST-004",
+    "timestamp": "not-a-valid-date",
+    "event_type": "purchase",
+    "category": "Electronics",
+    "status": "Success",
+    "value": 999.0,
+    "currency": "INR",
+    "order_id": "ORD-BAD-1"
+  },
+  {
+    "event_id": "TEST-005",
+    "timestamp": "2026-12-20T11:00:00",
+    "event_type": "purchase",
+    "category": "Electronics",
+    "status": "Success",
+    "value": "invalid-price",
+    "currency": "INR",
+    "order_id": "ORD-BAD-2"
+  },
+  {
+    "event_id": "",
+    "timestamp": "2026-12-20T11:10:00",
+    "event_type": "refund",
+    "category": "Electronics",
+    "status": "Success",
+    "value": 500.0,
+    "currency": "INR"
+  }
+]
